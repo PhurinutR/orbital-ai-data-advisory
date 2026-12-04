@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Orbital theme — near-black monochrome + single electron-cyan accent */
+    --background: 0 0% 2.5%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 0 0% 10%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 192 100% 72%;
+    --electron: 192 100% 72%;
+    --radius: 0.375rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-mono;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: hsl(var(--electron) / 0.9);
+    color: #050505;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--electron));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Scroll reveal — content is visible by default; the animation class is only
+   added by IntersectionObserver, so nothing is ever gated on JS. */
+.reveal.is-revealed {
+  animation: orbital-rise 0.55s ease-out both;
+}
+
+@keyframes orbital-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal.is-revealed {
+    animation: none;
+  }
+}
+
+/* Blinking terminal cursor used after headings */
+.blink-cursor::after {
+  content: '▌';
+  margin-left: 0.12em;
+  color: hsl(var(--electron));
+  animation: caret-blink 1.25s ease-out infinite;
+}
+
+@keyframes caret-blink {
+  0%, 70%, 100% { opacity: 1; }
+  20%, 50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink-cursor::after {
+    animation: none;
+  }
+}
